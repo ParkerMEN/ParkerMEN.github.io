@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчёт детектива - Кофемашина</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Merriweather', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '☕';
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 3em;
+            opacity: 0.3;
+        }
+        
+        .header::after {
+            content: '☕';
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 2em;
+            opacity: 0.3;
+        }
+        
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            font-size: 1.1em;
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .detective-note {
+            background: linear-gradient(135deg, #FFF5E6 0%, #FFE4B3 100%);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #FF8C00;
+            position: relative;
+        }
+        
+        .detective-note::before {
+            content: '🕵️‍♀️';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 50px;
+            font-size: 1.5em;
+        }
+        
+        .story-text {
+            font-size: 1.1em;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: 600;
+            display: inline-block;
+            margin: 2px;
+        }
+        
+        .emphasis {
+            font-weight: bold;
+            color: #e74c3c;
+            font-size: 1.1em;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #ffebe6 0%, #ffd6cc 100%);
+            border: 2px dashed #ff6b6b;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .coffee-steam {
+            display: inline-block;
+            animation: steam 2s infinite ease-in-out;
+            margin: 0 5px;
+        }
+        
+        @keyframes steam {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
+            50% { transform: translateY(-10px) scale(1.1); opacity: 1; }
+        }
+        
+        .detective-stamp {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(139, 69, 19, 0.1);
+            color: #8B4513;
+            padding: 10px 15px;
+            border: 2px solid #8B4513;
+            border-radius: 50px;
+            font-weight: bold;
+            transform: rotate(-15deg);
+            font-size: 0.9em;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="detective-stamp">СЛЕД НАЙДЕН</div>
+        
+        <div class="header">
+            <h1 class="title">☕ ОТЧЁТ ДЕТЕКТИВА</h1>
+            <p class="subtitle">Расследование у кофемашины</p>
+        </div>
+        
+        <div class="content">
+            <div class="detective-note">
+                <h3 style="margin-top: 20px; color: #8B4513;">📋 Место происшествия: КУХНЯ</h3>
+            </div>
+            
+            <div class="story-text">
+                <p><span class="coffee-steam">☕</span> Ну вот! Оно точно было здесь. Джесс клялась, что видела его — <span class="highlight">Большой Подарок</span>, завернутый в загадку и запахи.</p>
+                
+                <p>Она кружила вокруг машины, пыхтела, подпрыгивала... даже пыталась нажать на кнопки лапой.</p>
+                
+                <p>И всё из-за одной зацепки: <em>«там, где всё бурлит, шипит и пахнет как утро»</em>. Аромат уверенности и кофеина. Ну разве не звучит как место, где хранят сокровища?</p>
+                
+                <p>Но опять — только бумажка. Только новая подсказка.</p>
+                
+                <p>Джесс уставилась на <span class="highlight">шар</span>. Красный. Надутый. Невинный. Но её поведение выдавало: что-то не так. Она прыгала, как будто внутри не воздух, а смысл жизни.</p>
+                
+                <p>И знаешь, Детектив…</p>
+                
+                <p>Может, стоит рискнуть? Он выглядит подозрительно.</p>
+                
+                <p class="emphasis">Очень подозрительно.</p>
+                
+                <p class="emphasis">Найди шар. Убедись, что у него действительно только одна тайна.</p>
+            </div>
+            
+            <div class="warning-box">
+                <p><strong>⚠️ ВНИМАНИЕ ⚠️</strong></p>
+                <p><em>(Осторожно. Может быть… хлопкоопасен.)</em></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
