@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экстренное донесение - Финал</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Playfair+Display:wght@400;700&family=Courier+Prime:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Merriweather', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '🚨';
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 3em;
+            opacity: 0.3;
+            animation: blink 2s infinite;
+        }
+        
+        .header::after {
+            content: '🚨';
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 2em;
+            opacity: 0.3;
+            animation: blink 2s infinite 0.5s;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 0.3; }
+            25% { opacity: 0.8; }
+        }
+        
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            font-size: 1.1em;
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .agent-info {
+            background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 5px solid #4caf50;
+        }
+        
+        .agent-info h3 {
+            color: #2e7d32;
+            margin-top: 0;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .info-item {
+            margin: 8px 0;
+            font-weight: 500;
+        }
+        
+        .urgent-message {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border: 2px dashed #f44336;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #c62828;
+        }
+        
+        .observations-box {
+            background: #f8f9fa;
+            border-left: 4px solid #9c27b0;
+            margin: 25px 0;
+            padding: 0;
+        }
+        
+        .observations-box h4 {
+            background: #9c27b0;
+            color: white;
+            margin: 0;
+            padding: 15px 25px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .observations-content {
+            padding: 25px;
+        }
+        
+        .expert-opinion {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 5px solid #ff9800;
+        }
+        
+        .expert-opinion h4 {
+            color: #ef6c00;
+            margin-top: 0;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .final-recommendation {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border: 2px solid #2196f3;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .final-recommendation h4 {
+            color: #1565c0;
+            margin-top: 0;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #ffeb3b 0%, #fff176 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+        
+        .emphasis {
+            font-weight: bold;
+            color: #e74c3c;
+            text-transform: uppercase;
+        }
+        
+        .signature {
+            text-align: center;
+            margin-top: 30px;
+            font-style: italic;
+            color: #636e72;
+            border-top: 2px dashed #ddd;
+            padding-top: 20px;
+        }
+        
+        .paw-print {
+            display: inline-block;
+            margin: 0 10px;
+            color: #9c27b0;
+            font-size: 1.5em;
+            animation: wag 1s ease-in-out infinite;
+        }
+        
+        @keyframes wag {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        
+        .ps-note {
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-style: italic;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .urgent-stamp {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+            padding: 10px 15px;
+            border: 2px solid #f44336;
+            border-radius: 50px;
+            font-weight: bold;
+            transform: rotate(15deg);
+            font-size: 0.9em;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: rotate(15deg) scale(1); }
+            50% { transform: rotate(15deg) scale(1.05); }
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="urgent-stamp">ЭКСТРЕННО</div>
+        
+        <div class="header">
+            <h1 class="title">🐾 ЭКСТРЕННОЕ ДОНЕСЕНИЕ</h1>
+            <p class="subtitle">Из полевых условий</p>
+        </div>
+        
+        <div class="content">
+            <div class="agent-info">
+                <h3>👤 Информация об агенте</h3>
+                <div class="info-item"><strong>АГЕНТ:</strong> Джессика (кодовое имя "Хвост")</div>
+                <div class="info-item"><strong>СТАТУС:</strong> <span class="highlight">Крайне взволнованный</span></div>
+            </div>
+            
+            <div class="urgent-message">
+                Детектив! Я должна была рассказать тебе раньше! <br>
+                <span class="emphasis">ПРОШЛОЙ НОЧЬЮ</span> я засекла <span class="emphasis">СТРАННУЮ</span> активность!
+            </div>
+            
+            <div class="observations-box">
+                <h4>🔍 НАБЛЮДЕНИЯ:</h4>
+                <div class="observations-content">
+                    <p>Двуногие заговорщики вели себя подозрительно возле двери в зале. Шушукались. Хихикали. Что-то прятали.</p>
+                    
+                    <p>Я трижды проверила этот маршрут, делая вид, что просто гуляю. Каждый раз они напрягались, когда я приближалась к двери. Один даже попытался отвлечь меня угощением! (Я взяла угощение, но не отвлеклась. Я профессионал!)</p>
+                </div>
+            </div>
+            
+            <div class="expert-opinion">
+                <h4>🧠 МОЁ ЭКСПЕРТНОЕ МНЕНИЕ:</h4>
+                <p>За той дверью в зале что-то <span class="emphasis">ОЧЕНЬ</span> интересное. Я чую это своим детективным нюхом. Возможно, это связано со всем расследованием. А может, это совершенно новая загадка!</p>
+                
+                <p>Двуногие явно не хотят, чтобы мы туда заглядывали. Что может означать только одно — там что-то <span class="highlight">ВАЖНОЕ</span>.</p>
+            </div>
+            
+            <div class="final-recommendation">
+                <h4>🎯 РЕКОМЕНДАЦИЯ:</h4>
+                <p>Проверь за дверью в зале. Действуй незаметно. Они что-то скрывают, и я хочу знать что!</p>
+            </div>
+            
+            <div class="signature">
+                <span class="paw-print">🐾</span>
+                <em>Нетерпеливо виляет хвостом</em>
+                <span class="paw-print">🐾</span>
+            </div>
+            
+            <div class="ps-note">
+                <strong>P.S.</strong> Если обнаружишь что-то съедобное, я требую свою долю как полноправный участник расследования!
+            </div>
+        </div>
+    </div>
+</body>
+</html>
