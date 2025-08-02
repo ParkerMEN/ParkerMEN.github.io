@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Секретное донесение Джессики</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Merriweather', serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="30" cy="20" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="15" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="70" cy="25" r="1.2" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .operation-info {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 5px solid #ff6b6b;
+        }
+        
+        .operation-info h3 {
+            margin: 0 0 15px 0;
+            color: #d63031;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .info-item {
+            margin: 8px 0;
+            font-weight: 500;
+        }
+        
+        .message-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 5px solid #74b9ff;
+        }
+        
+        .message-section h3 {
+            color: #0984e3;
+            margin-top: 0;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .jessica-message {
+            font-style: italic;
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .quote {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-left: 4px solid #fd79a8;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-style: italic;
+            font-weight: 500;
+        }
+        
+        .paw-print {
+            display: inline-block;
+            margin: 0 5px;
+            color: #fdcb6e;
+            font-size: 1.2em;
+        }
+        
+        .signature {
+            text-align: right;
+            margin-top: 30px;
+            font-style: italic;
+            color: #636e72;
+            border-top: 2px dashed #ddd;
+            padding-top: 20px;
+        }
+        
+        .emoji {
+            font-size: 1.3em;
+            margin-right: 8px;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #a8e6cf 0%, #dcedc1 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .secret-stamp {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+            padding: 10px 15px;
+            border: 2px solid #e74c3c;
+            border-radius: 50px;
+            font-weight: bold;
+            transform: rotate(15deg);
+            font-size: 0.9em;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="secret-stamp">СЕКРЕТНО</div>
+        
+        <div class="header">
+            <h1 class="title">🐾 СЕКРЕТНОЕ ДОНЕСЕНИЕ</h1>
+            <p class="subtitle">Агент "Хвост" докладывает</p>
+        </div>
+        
+        <div class="content">
+            <div class="operation-info">
+                <h3>📋 Информация об операции</h3>
+                <div class="info-item"><strong>ОПЕРАЦИЯ:</strong> "ПРОПАВШИЙ ПОДАРОК"</div>
+                <div class="info-item"><strong>АГЕНТ:</strong> Джессика (кодовое имя "Хвост")</div>
+                <div class="info-item"><strong>СТАТУС:</strong> <span class="highlight">Двойной агент</span></div>
+            </div>
+            
+            <div class="message-section">
+                <h3>📎 СООБЩЕНИЕ ОТ ДЖЕССИКИ</h3>
+                
+                <div class="jessica-message">
+                    <p>Гав! То есть... <em>*кхм*</em>... приветствую, Детектив!</p>
+                    
+                    <p>На самом деле я работаю под прикрытием. Я притворялась подозрительной, чтобы двуногие заговорщики не догадались, что я на твоей стороне.</p>
+                    
+                    <p>Знаешь, я <strong>ПОЧТИ</strong> нашла твой сюрприз! Клянусь хвостом!</p>
+                    
+                    <p>Большое, важное, блестящее… настоящее <span class="highlight">ПОДАРИЩЕ</span>.</p>
+                    
+                    <p>Я нюхала его след. Пыхтела. Пыталась открыть лапой. Даже немного покусала упаковку.</p>
+                    
+                    <p>Но внутри... ничего вкусного. Только эта бумажка с кодом.</p>
+                    
+                    <p>Мои сообщники опять всё намудрили.</p>
+                    
+                    <p>Они такие: «план», «интрига», «сюжетная арка»... Фу-фу-фу.</p>
+                    
+                    <p><strong>Но!</strong> Я подслушала важный разговор! Один из них шептал:</p>
+                    
+                    <div class="quote">
+                        «Направь её туда, где всё бурлит, шипит и пахнет, как утро».
+                    </div>
+                    
+                    <p>Там кнопки, и штука <em>*вжжжж*</em> делает. И потом чашка становится тёплой.</p>
+                    
+                    <p>Ты знаешь это место! Та волшебная машина, которая превращает тебя из сонного существа в человека каждое утро!</p>
+                    
+                    <p>Я <strong>УВЕРЕНА</strong>, твой подарок прячется именно там. Вот прям точно. Наверняка. Ну сто процентов. <span class="highlight">Я чую его запах!</span></p>
+                </div>
+                
+                <div class="signature">
+                    <span class="paw-print">🐾</span>
+                    <em>С энтузиазмом виляет хвостом</em>
+                    <span class="paw-print">🐾</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
